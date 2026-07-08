@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Context Search - Flask Version</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Document Context Search</h1>
+      <p>Upload PDF/DOCX, search context, save keyword folders, and preview exact locations.</p>
+    </div>
+    <span class="badge">Flask + SQLite</span>
+  </header>
+
+  <main class="app-grid">
+    <aside class="sidebar panel">
+      <div class="panel-title-row">
+        <h2>Search Library</h2>
+        <button id="clearHistoryBtn" class="danger small">Clear all</button>
+      </div>
+      <p class="muted small-text">Searches are saved in SQLite and grouped by keyword. Click a saved file row to show its saved result table again.</p>
+      <input id="historySearchInput" class="history-search-input" type="text" placeholder="Search saved keyword..." />
+      <div id="historyList" class="history-list"></div>
+    </aside>
+
+    <section class="workspace">
+      <section class="panel controls-panel">
+        <div class="upload-row">
+          <label class="file-picker">
+            <input id="fileInput" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            <span>Choose PDF/DOCX</span>
+          </label>
+          <button id="uploadBtn" class="secondary hidden" type="button">Upload selected file</button>
+          <div id="fileInfo" class="file-info">No file uploaded yet.</div>
+        </div>
+
+        <div class="search-row">
+          <input id="keywordInput" type="text" placeholder="Type a word, e.g. táo" />
+          <label class="number-label">Before
+            <input id="beforeWindowInput" class="small-number-input" type="number" min="0" max="50" value="5" />
+          </label>
+          <label class="number-label">After
+            <input id="afterWindowInput" class="small-number-input" type="number" min="0" max="50" value="5" />
+          </label>
+          <button id="searchBtn">Search</button>
+          <label class="check-label">
+            <input id="exactWordToggle" type="checkbox" checked /> Exact word/phrase
+          </label>
+          <label class="check-label">
+            <input id="ignoreAccentToggle" type="checkbox" /> Ignore accents
+          </label>
+          <label class="number-label">OCR language
+            <select id="ocrLanguageSelect" class="small-select">
+              <option value="vie+eng" selected>Vietnamese + English</option>
+              <option value="vie">Vietnamese</option>
+              <option value="eng">English</option>
+              <option value="fra">French</option>
+              <option value="deu">German</option>
+              <option value="spa">Spanish</option>
+            </select>
+          </label>
+          <label class="check-label">
+            <input id="useOcrToggle" type="checkbox" /> OCR for scanned PDF
+          </label>
+        </div>
+        <div id="statusLine" class="muted small-text"></div>
+      </section>
+
+      <section class="content-split">
+        <section class="panel results-panel">
+          <div class="panel-title-row">
+            <h2>Results</h2>
+            <span id="resultCount" class="pill">0 matches</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th id="beforeHeader">5 words before</th>
+                  <th>Match</th>
+                  <th id="afterHeader">5 words after</th>
+                  <th>Location</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody">
+                <tr>
+                  <td colspan="5" class="empty">Upload a document and search a word.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="panel-title-row preview-header">
+            <h2>Preview</h2>
+            <div id="previewControls" class="preview-controls hidden">
+              <button id="prevPageBtn" class="small">Prev</button>
+              <span id="pageLabel" class="small-text">Page 1 / 1</span>
+              <button id="nextPageBtn" class="small">Next</button>
+              <input id="pageInput" class="page-input" type="number" min="1" value="1" />
+              <button id="jumpPageBtn" class="small secondary">Go</button>
+              <span class="preview-separator"></span>
+              <button id="fitWidthBtn" class="small secondary">Fit width</button>
+              <button id="zoomOutBtn" class="small secondary">−</button>
+              <span id="zoomLabel" class="small-text">100%</span>
+              <button id="zoomInBtn" class="small secondary">+</button>
+            </div>
+          </div>
+          <div id="previewArea" class="preview-area">
+            <div class="empty-preview">Preview will appear here after upload.</div>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
