@@ -10,9 +10,21 @@ You can search one word or consecutive phrases such as:
 
 Phrase search requires the words to be next to each other in the same order.
 
+
+# Demo
+Screenshot:
+
+![Dashboard demo](demo-dashboard.png)
+
+
+![Searching demo](demo-searching.png)
+
+
+
 # Flask + SQLite Version v5
 
 This version is a backend app with Flask and SQLite.
+
 
 ## Features
 
@@ -91,31 +103,31 @@ If OCR is not installed, normal PDF text search and DOCX search will still work.
 - Before/after context preserves punctuation/symbols where possible, especially for DOCX and text-based PDF results.
 
 
-### v8 note
+### note
 
 The file picker now auto-uploads the selected PDF/DOCX immediately after you choose it. The old manual upload button is hidden as a fallback, so the normal flow is now: Choose PDF/DOCX → Open → preview appears.
 
 
-## v12 crisp preview fix
+## crisp preview fix
 
 PDF pages are now re-rendered at the current zoom/fit width resolution instead of stretching an older low-resolution preview image. This keeps the PDF clearer when switching between Fit width and zoom controls.
 
 
-## v12 update
+## update
 
 - Fixed PDF context order so before/after words follow the visual reading order instead of the raw PDF content-stream order.
 - Improved static PDF highlight boxes with small padding and visual-order sorting for text/OCR tokens.
 - Kept crisp PDF rendering from v10 for zoom and Fit width.
 
 
-## v12 update
+## update
 
 - Improved PDF/OCR reading order by grouping tokens into visual lines using center-y coordinates and a tolerance window.
 - This reduces layout issues where a right-side header or column is read before a left-side header because its OCR bounding box is a few pixels higher.
 - Applied to both the Static / Live Server version and the Flask version.
 
 
-## v14 Vietnamese OCR improvements
+## Vietnamese OCR improvements
 
 This version improves scanned-PDF OCR for Vietnamese documents by:
 
@@ -127,7 +139,7 @@ This version improves scanned-PDF OCR for Vietnamese documents by:
 OCR quality still depends heavily on scan quality. Very blurry, tilted, compressed, or low-resolution scans may still misread Vietnamese tone marks.
 
 
-## v14 OCR accuracy notes
+## OCR accuracy notes
 
 This update improves scanned-PDF OCR quality for mixed Vietnamese/English documents:
 
