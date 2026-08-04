@@ -1,29 +1,23 @@
-# Document Search App v18
+# Document Context Search
 
-This folder is based on the stable v16 preview/highlight behavior, with phrase search added.
+Document Context Search is a research-focused web app that turns collections of PDF and DOCX files into a searchable corpus. Instead of showing only whether a term exists, it returns every occurrence with its surrounding context and links each result back to the original page or paragraph.
 
-You can search one word or consecutive phrases such as:
+The app supports single-word and exact-phrase searches such as `thi`, `kỳ thi`, or `trung học phổ thông`. It can search regular documents as well as scanned, image-based PDFs through OCR, with support for Vietnamese and English text.
 
-- `thi`
-- `kỳ thi`
-- `trung học phổ thông`
+## Why I Built This
 
-Phrase search requires the words to be next to each other in the same order.
+While working with large document collections, I found that locating specific information was often slow and frustrating. The problem was especially noticeable with scanned PDFs: although they looked like normal documents, their pages were stored as images, so standard PDF search could not recognize the text inside them.
+
+I built this app to make document research faster and more systematic. It uses OCR to recover text from scanned pages, searches the resulting corpus, and presents every match with enough context to evaluate it quickly. Researchers can then trace a finding back to its source, revisit saved searches, and spend less time manually reading through files.
 
 
-# Demo
-Screenshot:
+## Demo
 
 ![Dashboard demo](demo-dashboard.png)
 
 
 ![Searching demo](demo-searching.png)
 
-
-
-# Flask + SQLite Version v5
-
-This version is a backend app with Flask and SQLite.
 
 
 ## Features
