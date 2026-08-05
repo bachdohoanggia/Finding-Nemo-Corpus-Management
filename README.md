@@ -52,15 +52,6 @@ Then open:
 http://127.0.0.1:5000
 ```
 
-## If you use Conda instead of venv
-
-```bash
-cd flask_version
-conda create -n document-search python=3.11 -y
-conda activate document-search
-pip install -r requirements.txt
-python app.py
-```
 
 ## OCR setup
 
